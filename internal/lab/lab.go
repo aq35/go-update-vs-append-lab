@@ -39,12 +39,21 @@ func (c *Clock) Advance(d time.Duration) {
 	c.now = c.now.Add(d)
 }
 
-// Verdict は1つの観点に対する Mutable / Immutable それぞれの結果。
+// Verdict の Winner に入れる値。
+const (
+	WinMutable   = "Mutable"
+	WinImmutable = "Immutable"
+	WinHybrid    = "Hybrid"
+	WinDraw      = "引き分け"
+)
+
+// Verdict は1つの観点に対する Mutable / Immutable（/ Hybrid）それぞれの結果。
 type Verdict struct {
 	Aspect    string // 観点（例：「監査」）
 	Mutable   string
 	Immutable string
-	Winner    string // "Mutable" / "Immutable" / "引き分け"
+	Hybrid    string // ハイブリッド設計を比較する場合のみ設定
+	Winner    string // WinMutable / WinImmutable / WinHybrid / WinDraw
 }
 
 // Result は1ユースケースの実験結果。

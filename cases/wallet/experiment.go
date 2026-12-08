@@ -110,19 +110,19 @@ func Run(w io.Writer) lab.Result {
 				Aspect:    "今月の利用履歴の監査",
 				Mutable:   "不可能（残高 400 という結果しかない）",
 				Immutable: fmt.Sprintf("可能（%d件の取引から重複 %d件を特定）", len(auditEntries), len(dups)),
-				Winner:    "Immutable",
+				Winner:    lab.WinImmutable,
 			},
 			{
 				Aspect:    "バグ前の残高への復旧",
 				Mutable:   "推測で上書きするしかない（根拠・記録なし）",
 				Immutable: ledgerVerdict,
-				Winner:    "Immutable",
+				Winner:    lab.WinImmutable,
 			},
 			{
 				Aspect:    "現在残高の取得コスト",
 				Mutable:   "O(1)",
 				Immutable: "キャッシュで O(1)、検証時は O(n)",
-				Winner:    "引き分け",
+				Winner:    lab.WinDraw,
 			},
 		},
 	}

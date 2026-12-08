@@ -87,19 +87,19 @@ func Run(w io.Writer) lab.Result {
 				Aspect:    "価格改定後の過去請求額",
 				Mutable:   refVerdict,
 				Immutable: fmt.Sprintf("%s のまま不変", lab.Yen(snapNow)),
-				Winner:    "Immutable",
+				Winner:    lab.WinImmutable,
 			},
 			{
 				Aspect:    "商品名の誤記修正を過去注文へ反映",
 				Mutable:   "自動で反映される",
 				Immutable: "反映されない（意図的。必要なら別途対応）",
-				Winner:    "Mutable",
+				Winner:    lab.WinMutable,
 			},
 			{
 				Aspect:    "ストレージ",
 				Mutable:   "ID と数量のみ（最小）",
 				Immutable: "商品名・単価を行ごとに重複保存",
-				Winner:    "Mutable",
+				Winner:    lab.WinMutable,
 			},
 		},
 	}
